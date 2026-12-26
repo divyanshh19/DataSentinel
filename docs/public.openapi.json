@@ -1,0 +1,684 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DataSentinel public gateway",
+    "version": "1.0.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "Create a new organization and administrator",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Create a new organization and administrator"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Authenticate and set refresh cookie",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authenticate and set refresh cookie"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "summary": "Rotate refresh cookie",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Rotate refresh cookie"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "summary": "Revoke session",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Revoke session"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/users": {
+      "get": {
+        "summary": "Organization members",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Organization members"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create member",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Create member"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/users/{id}": {
+      "patch": {
+        "summary": "Set access and role",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Set access and role"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/organization": {
+      "patch": {
+        "summary": "Rename organization",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Rename organization"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/overview": {
+      "get": {
+        "summary": "Tenant snapshot, operations and audit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Tenant snapshot, operations and audit"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/notifications/read": {
+      "post": {
+        "summary": "Mark current member notifications read",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Mark current member notifications read"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/preferences": {
+      "put": {
+        "summary": "Opt into email",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Opt into email"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/datasets": {
+      "post": {
+        "summary": "Upload CSV multipart file, entity and name",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Upload CSV multipart file, entity and name"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "entity": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sources": {
+      "post": {
+        "summary": "Test or register a MySQL alias",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Test or register a MySQL alias"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/pipelines": {
+      "post": {
+        "summary": "Create a pipeline",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Create a pipeline"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/rules": {
+      "post": {
+        "summary": "Create rule",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Create rule"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/rules/{id}": {
+      "put": {
+        "summary": "Replace rule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Replace rule"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/jobs": {
+      "post": {
+        "summary": "Queue ETL or check",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Queue ETL or check"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "pipeline_id"
+                ],
+                "properties": {
+                  "pipeline_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "rule_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "ETL",
+                      "CHECK"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/jobs/{id}": {
+      "get": {
+        "summary": "Inspect job and persisted results",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inspect job and persisted results"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/jobs/{id}/retry": {
+      "post": {
+        "summary": "Resume a failed run",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Resume a failed run"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/jobs/{id}/rejected": {
+      "get": {
+        "summary": "Read rejected rows",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read rejected rows"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/jobs/{id}/review": {
+      "post": {
+        "summary": "Review findings",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Review findings"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/incidents/{id}": {
+      "patch": {
+        "summary": "Change lifecycle, post note, escalate or assign",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Change lifecycle, post note, escalate or assign"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/incidents/{id}/investigate": {
+      "post": {
+        "summary": "Queue investigation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Queue investigation"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/reports": {
+      "get": {
+        "summary": "List generated reports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List generated reports"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Persist report snapshot",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Persist report snapshot"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/reports/{id}/{format}": {
+      "get": {
+        "summary": "Download csv, json or pdf",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Download csv, json or pdf"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/benchmarks": {
+      "get": {
+        "summary": "Local measurement results",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Local measurement results"
+          },
+          "default": {
+            "description": "Request error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  }
+}

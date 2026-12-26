@@ -1,0 +1,503 @@
+{
+  "clean": {
+    "records": 100000,
+    "record": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 100000,
+      "matrix": [
+        [
+          100000,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0
+    },
+    "event": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 600000,
+      "matrix": [
+        [
+          600000,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0
+    },
+    "rules": {
+      "duplicate_order_id": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 100000,
+        "matrix": [
+          [
+            100000,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "accuracy": 1.0
+      },
+      "incorrect_total": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 100000,
+        "matrix": [
+          [
+            100000,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "accuracy": 1.0
+      },
+      "invalid_timestamp": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 100000,
+        "matrix": [
+          [
+            100000,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "accuracy": 1.0
+      },
+      "missing_customer_id": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 100000,
+        "matrix": [
+          [
+            100000,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "accuracy": 1.0
+      },
+      "negative_price": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 100000,
+        "matrix": [
+          [
+            100000,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "accuracy": 1.0
+      },
+      "unknown_product_id": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 100000,
+        "matrix": [
+          [
+            100000,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "accuracy": 1.0
+      }
+    },
+    "false_positive": [],
+    "false_negative": []
+  },
+  "corrupted": {
+    "records": 100000,
+    "record": {
+      "tp": 6500,
+      "fp": 0,
+      "fn": 0,
+      "tn": 93500,
+      "matrix": [
+        [
+          93500,
+          0
+        ],
+        [
+          0,
+          6500
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "event": {
+      "tp": 6500,
+      "fp": 0,
+      "fn": 0,
+      "tn": 593500,
+      "matrix": [
+        [
+          593500,
+          0
+        ],
+        [
+          0,
+          6500
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "rules": {
+      "duplicate_order_id": {
+        "tp": 2000,
+        "fp": 0,
+        "fn": 0,
+        "tn": 98000,
+        "matrix": [
+          [
+            98000,
+            0
+          ],
+          [
+            0,
+            2000
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "incorrect_total": {
+        "tp": 800,
+        "fp": 0,
+        "fn": 0,
+        "tn": 99200,
+        "matrix": [
+          [
+            99200,
+            0
+          ],
+          [
+            0,
+            800
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "invalid_timestamp": {
+        "tp": 500,
+        "fp": 0,
+        "fn": 0,
+        "tn": 99500,
+        "matrix": [
+          [
+            99500,
+            0
+          ],
+          [
+            0,
+            500
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "missing_customer_id": {
+        "tp": 1500,
+        "fp": 0,
+        "fn": 0,
+        "tn": 98500,
+        "matrix": [
+          [
+            98500,
+            0
+          ],
+          [
+            0,
+            1500
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "negative_price": {
+        "tp": 1000,
+        "fp": 0,
+        "fn": 0,
+        "tn": 99000,
+        "matrix": [
+          [
+            99000,
+            0
+          ],
+          [
+            0,
+            1000
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "unknown_product_id": {
+        "tp": 700,
+        "fp": 0,
+        "fn": 0,
+        "tn": 99300,
+        "matrix": [
+          [
+            99300,
+            0
+          ],
+          [
+            0,
+            700
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      }
+    },
+    "false_positive": [],
+    "false_negative": []
+  },
+  "overlap": {
+    "records": 100000,
+    "record": {
+      "tp": 6328,
+      "fp": 0,
+      "fn": 0,
+      "tn": 93672,
+      "matrix": [
+        [
+          93672,
+          0
+        ],
+        [
+          0,
+          6328
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "event": {
+      "tp": 6500,
+      "fp": 0,
+      "fn": 0,
+      "tn": 593500,
+      "matrix": [
+        [
+          593500,
+          0
+        ],
+        [
+          0,
+          6500
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "rules": {
+      "duplicate_order_id": {
+        "tp": 2000,
+        "fp": 0,
+        "fn": 0,
+        "tn": 98000,
+        "matrix": [
+          [
+            98000,
+            0
+          ],
+          [
+            0,
+            2000
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "incorrect_total": {
+        "tp": 800,
+        "fp": 0,
+        "fn": 0,
+        "tn": 99200,
+        "matrix": [
+          [
+            99200,
+            0
+          ],
+          [
+            0,
+            800
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "invalid_timestamp": {
+        "tp": 500,
+        "fp": 0,
+        "fn": 0,
+        "tn": 99500,
+        "matrix": [
+          [
+            99500,
+            0
+          ],
+          [
+            0,
+            500
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "missing_customer_id": {
+        "tp": 1500,
+        "fp": 0,
+        "fn": 0,
+        "tn": 98500,
+        "matrix": [
+          [
+            98500,
+            0
+          ],
+          [
+            0,
+            1500
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "negative_price": {
+        "tp": 1000,
+        "fp": 0,
+        "fn": 0,
+        "tn": 99000,
+        "matrix": [
+          [
+            99000,
+            0
+          ],
+          [
+            0,
+            1000
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "unknown_product_id": {
+        "tp": 700,
+        "fp": 0,
+        "fn": 0,
+        "tn": 99300,
+        "matrix": [
+          [
+            99300,
+            0
+          ],
+          [
+            0,
+            700
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      }
+    },
+    "false_positive": [],
+    "false_negative": []
+  }
+}

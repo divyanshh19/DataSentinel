@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("APP_DATABASE_URL")
+}
+
+model Organization {
+  id        String           @id @default(uuid())
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  name      String
+  users     User[]
+  incidents Incident[]
+  reports   Report[]
+  logs      Audit[]
+  events    ProcessedEvent[]
+
+  @@map("organizations")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  email         String         @unique
+  name          String
+  password      String
+  active        Boolean        @default(true)
+  org           String
+  organization  Organization   @relation(fields: [org], references: [id])
+  role          UserRole?
+  sessions      Session[]
+  notifications Notification[]
+  preferences   Preference?
+  assigned      Incident[]
+
+  @@index([org])
+  @@map("users")
+}
+
+model Role {
+  id        String     @id @default(uuid())
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  name      String     @unique
+  members   UserRole[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  roleId    String
+  role      Role     @relation(fields: [roleId], references: [id])
+
+  @@map("user_roles")
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  digest    String   @unique
+  expires   DateTime
+
+  @@map("sessions")
+}
+
+model Incident {
+  id           String       @id @default(uuid())
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  org          String
+  organization Organization @relation(fields: [org], references: [id])
+  title        String
+  kind         String
+  severity     String
+  status       String       @default("OPEN")
+  fingerprint  String
+  activeKey    String?      @unique
+  runId        String?
+  assigneeId   String?
+  assignee     User?        @relation(fields: [assigneeId], references: [id])
+  occurredAt   DateTime
+  ackAt        DateTime?
+  resolvedAt   DateTime?
+  resolution   String?      @db.Text
+  occurrences  Int          @default(1)
+  history      History[]
+
+  @@index([org, status, createdAt])
+  @@index([org, fingerprint])
+  @@map("incidents")
+}
+
+model History {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  incidentId String
+  incident   Incident @relation(fields: [incidentId], references: [id])
+  actor      String
+  action     String
+  note       String   @db.Text
+  runId      String?
+
+  @@index([incidentId, createdAt])
+  @@map("incident_history")
+}
+
+model Notification {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  message    String
+  eventKey   String
+  seen       Boolean  @default(false)
+  emailState String   @default("OFF")
+  attempts   Int      @default(0)
+
+  @@unique([userId, eventKey])
+  @@map("notifications")
+}
+
+model Preference {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  email     Boolean  @default(false)
+
+  @@map("notification_preferences")
+}
+
+model Audit {
+  id           String       @id @default(uuid())
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  org          String
+  organization Organization @relation(fields: [org], references: [id])
+  actor        String
+  action       String
+  correlation  String
+
+  @@index([org, createdAt])
+  @@map("audit_logs")
+}
+
+model ProcessedEvent {
+  id           String       @id @default(uuid())
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  org          String
+  organization Organization @relation(fields: [org], references: [id])
+  eventKey     String       @unique
+
+  @@map("processed_events")
+}
+
+model Report {
+  id           String       @id @default(uuid())
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  org          String
+  organization Organization @relation(fields: [org], references: [id])
+  kind         String
+  runId        String?
+  payload      Json
+
+  @@index([org, createdAt])
+  @@map("generated_reports")
+}

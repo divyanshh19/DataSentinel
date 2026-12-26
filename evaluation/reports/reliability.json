@@ -1,0 +1,175 @@
+{
+  "scope": "Isolated SQLite, outbox emission and recovery. No external outages injected.",
+  "cases": [
+    {
+      "case": "Database temporarily unavailable",
+      "status": "NOT RUN"
+    },
+    {
+      "case": "Missing input file",
+      "expected": "PIPELINE",
+      "actual": [
+        "PIPELINE"
+      ],
+      "detection_seconds": 0.5463141000000178,
+      "recovery_seconds": 0.3314503000001423,
+      "run": "f89d0ab3-65c7-4b98-8237-c5c84789e8f3",
+      "status": "PASS"
+    },
+    {
+      "case": "Duplicate transactions",
+      "expected": "DUPLICATE",
+      "actual": [
+        "QUALITY",
+        "DUPLICATE",
+        "COMPLETED"
+      ],
+      "detection_seconds": 0.3170931999993627,
+      "recovery_seconds": 0.3874398000007204,
+      "run": "0e4deefb-958e-4104-922f-2fafa2c1643d",
+      "status": "PASS"
+    },
+    {
+      "case": "Missing required column",
+      "expected": "SCHEMA",
+      "actual": [
+        "SCHEMA",
+        "QUALITY",
+        "COMPLETED"
+      ],
+      "detection_seconds": 0.2571270000007644,
+      "recovery_seconds": 0.3811898000021756,
+      "run": "2eb2b265-26a7-4898-90be-4660a5cd4696",
+      "status": "PASS"
+    },
+    {
+      "case": "Invalid data type",
+      "expected": "QUALITY",
+      "actual": [
+        "SCHEMA",
+        "QUALITY",
+        "COMPLETED"
+      ],
+      "detection_seconds": 0.2038603000000876,
+      "recovery_seconds": 0.3485183999982837,
+      "run": "ba4e0444-b830-44bb-a302-165fbfc2f206",
+      "status": "PASS"
+    },
+    {
+      "case": "Interrupted halfway",
+      "expected": "PIPELINE",
+      "actual": [
+        "PIPELINE"
+      ],
+      "detection_seconds": 0.21091180000075838,
+      "recovery_seconds": 0.27558219999991707,
+      "run": "6efdf057-3f51-4847-bb8d-c7ae28964f4b",
+      "status": "PASS"
+    },
+    {
+      "case": "Repeated batch",
+      "expected": "COMPLETED",
+      "actual": [
+        "COMPLETED"
+      ],
+      "detection_seconds": 0.2790640000021085,
+      "recovery_seconds": 0.3997677000006661,
+      "run": "89c96734-de5f-4cf9-b799-09d561447dfb",
+      "status": "PASS"
+    },
+    {
+      "case": "Gemini unavailable",
+      "status": "NOT RUN"
+    },
+    {
+      "case": "Volume drop",
+      "expected": "MIN_ROWS",
+      "actual": [
+        "MIN_ROWS",
+        "COMPLETED"
+      ],
+      "detection_seconds": 0.18896699999822886,
+      "recovery_seconds": 0.32542990000001737,
+      "run": "6bf5a440-5f3a-4d6c-8c00-97fd83535968",
+      "status": "PASS"
+    },
+    {
+      "case": "Delayed data",
+      "expected": "FRESHNESS",
+      "actual": [
+        "SCHEMA",
+        "FRESHNESS",
+        "COMPLETED"
+      ],
+      "detection_seconds": 0.22015919999830658,
+      "recovery_seconds": 0.31501570000182255,
+      "run": "125688bf-7ccd-417a-8ae8-8e3ef5f063db",
+      "status": "PASS"
+    },
+    {
+      "case": "Empty input",
+      "expected": "VOLUME",
+      "actual": [
+        "VOLUME",
+        "COMPLETED"
+      ],
+      "detection_seconds": 0.13581519999934244,
+      "recovery_seconds": 0.3864568999997573,
+      "run": "21323432-41b2-4f57-b53f-605e821d7f55",
+      "status": "PASS"
+    },
+    {
+      "case": "Notification unavailable",
+      "status": "NOT RUN"
+    },
+    {
+      "case": "Multiple errors",
+      "expected": "QUALITY",
+      "actual": [
+        "SCHEMA",
+        "QUALITY",
+        "COMPLETED"
+      ],
+      "detection_seconds": 0.22526989999823854,
+      "recovery_seconds": 0.38387040000088746,
+      "run": "9d6a57b6-a46d-45ca-a0d2-09b89b95f311",
+      "status": "PASS"
+    },
+    {
+      "case": "Concurrent submissions",
+      "expected": "COMPLETED",
+      "actual": [
+        "COMPLETED"
+      ],
+      "detection_seconds": 0.2437240999970527,
+      "recovery_seconds": 0.32801679999829503,
+      "run": "36fb48a3-a9fd-43bd-94d2-9e502b70a350",
+      "status": "PASS"
+    },
+    {
+      "case": "Invalid database credentials",
+      "status": "NOT RUN"
+    },
+    {
+      "case": "Celery interruption",
+      "status": "NOT RUN"
+    },
+    {
+      "case": "Redis unavailable",
+      "status": "NOT RUN"
+    },
+    {
+      "case": "Duplicate completion",
+      "status": "NOT RUN"
+    },
+    {
+      "case": "FastAPI unavailable",
+      "status": "NOT RUN"
+    },
+    {
+      "case": "Socket disconnected",
+      "status": "NOT RUN"
+    }
+  ],
+  "passed": 11
+}

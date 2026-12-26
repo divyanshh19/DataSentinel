@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-26T16:49:38.199727+00:00",
+  "scope": "Locust /api/overview, one request per virtual user per burst, shared development session, loopback, includes spawn time. Not a sustained throughput test.",
+  "results": [
+    {
+      "users": 10,
+      "requests": 10,
+      "duration_seconds": 0.21900000000096043,
+      "average_ms": 178.53198000084376,
+      "p95_ms": 220.0,
+      "p99_ms": 220.0,
+      "requests_per_second": 45.66210045642075,
+      "failures": 0,
+      "error_rate": 0.0
+    },
+    {
+      "users": 50,
+      "requests": 50,
+      "duration_seconds": 0.9840000000003783,
+      "average_ms": 641.8416440003784,
+      "p95_ms": 910.0,
+      "p99_ms": 920.0,
+      "requests_per_second": 50.81300813006176,
+      "failures": 0,
+      "error_rate": 0.0
+    },
+    {
+      "users": 100,
+      "requests": 100,
+      "duration_seconds": 3.5,
+      "average_ms": 2140.152129000053,
+      "p95_ms": 3300.0,
+      "p99_ms": 3300.0,
+      "requests_per_second": 28.571428571428573,
+      "failures": 0,
+      "error_rate": 0.0
+    },
+    {
+      "users": 200,
+      "requests": 200,
+      "duration_seconds": 10.203000000001339,
+      "average_ms": 6485.625836000142,
+      "p95_ms": 9800.0,
+      "p99_ms": 9900.0,
+      "requests_per_second": 19.602077820246375,
+      "failures": 0,
+      "error_rate": 0.0
+    }
+  ]
+}

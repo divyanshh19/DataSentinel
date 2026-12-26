@@ -1,0 +1,11 @@
+**
+!python-backend
+!python-backend/**
+!ai
+!ai/**
+!runbooks
+!runbooks/**
+**/__pycache__
+**/.env*
+**/*.db
+**/tests

@@ -1,0 +1,51 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports: ["33306:3306"]
+        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-retries=30
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: make setup
+      - run: make lint
+      - run: |
+          set -a
+          source .env
+          set +a
+          sed 's/mysql -uroot/mysql -h127.0.0.1 -P33306 -uroot --skip-password/' docker/init.sh | bash
+          (cd node-backend && npm run migrate && npm run seed)
+          (cd python-backend && ../.venv/bin/alembic upgrade head && TEST_MYSQL=1 ../.venv/bin/pytest --cov=app)
+      - run: |
+          export PYTHONPATH="$PWD:$PWD/python-backend" EXECUTOR=celery
+          .venv/bin/celery -A app.workers.tasks:celery worker -c 2 &
+          .venv/bin/uvicorn app.api.main:app &
+          (cd node-backend && npm start) &
+          (cd frontend && npm run dev -- --host 127.0.0.1) &
+          curl --retry 15 --retry-all-errors -fsS http://127.0.0.1:8000/health
+          (cd node-backend && npm test -- --coverage)
+          make generate ARGS="--n 1000 --products 20 --customers 100"
+          .venv/bin/python scripts/demo.py
+          cd frontend && npm test
+      - run: cd frontend && npm audit --omit=dev || echo "::warning::Review frontend advisories"
+      - run: cd node-backend && npm audit --omit=dev || echo "::warning::Review gateway advisories"
+      - run: .venv/bin/python -m pip check
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/setup.py && docker compose --profile full config --quiet && docker compose build

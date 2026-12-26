@@ -1,0 +1,71 @@
+{
+  "uid": "ds-pipelines",
+  "title": "DataSentinel / pipelines",
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Pipeline runs",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "sentinel",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sentinel_runs"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Latest duration",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "sentinel",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sentinel_duration"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Average task duration",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "sentinel",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sentinel_task_seconds_sum / sentinel_task_seconds_count"
+        }
+      ]
+    }
+  ]
+}

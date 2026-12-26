@@ -1,0 +1,50 @@
+{
+  "uid": "ds-incidents",
+  "title": "DataSentinel / incidents",
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Active incidents",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "sentinel",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sentinel_active_incidents"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Investigation seconds",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "sentinel",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sentinel_task_seconds_sum{kind=\"INVESTIGATE\"} / sentinel_task_seconds_count{kind=\"INVESTIGATE\"}"
+        }
+      ]
+    }
+  ]
+}

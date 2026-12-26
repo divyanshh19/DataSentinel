@@ -1,0 +1,33 @@
+name: Manual measurements
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        options: [quality, performance, retrieval, gemini]
+        required: true
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r python-backend/requirements.lock
+      - if: inputs.suite == 'quality'
+        run: python evaluation/data_quality/evaluate.py
+      - if: inputs.suite == 'performance'
+        run: python evaluation/benchmarks/run.py
+      - if: inputs.suite == 'retrieval'
+        run: python evaluation/ai/evaluate.py
+      - if: inputs.suite == 'gemini'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python evaluation/ai/evaluate.py --live
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measurements
+          path: evaluation/reports/*.json

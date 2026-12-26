@@ -1,0 +1,1382 @@
+[
+  {
+    "id": "case-1-1",
+    "description": "order import · Duplicate order or payment IDs inflate totals.",
+    "logs": [
+      "Duplicate records"
+    ],
+    "validation": [
+      "Duplicate order or payment IDs inflate totals"
+    ],
+    "documents": [
+      "duplicates"
+    ],
+    "cause": "A batch was replayed or incremental windows overlap",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Compare business IDs in ordinal order, then check the previous watermark"
+    ],
+    "steps": [
+      "Compare business IDs in ordinal order, then check the previous watermark",
+      "Keep the first occurrence and quarantine later ones. Ask the producer to correct reused IDs"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-1-2",
+    "description": "payment settlement · Duplicate order or payment IDs inflate totals.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "duplicates"
+    ],
+    "cause": "A batch was replayed or incremental windows overlap",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Compare business IDs in ordinal order, then check the previous watermark"
+    ],
+    "steps": [
+      "Compare business IDs in ordinal order, then check the previous watermark",
+      "Keep the first occurrence and quarantine later ones. Ask the producer to correct reused IDs"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-1-3",
+    "description": "quarterly backfill · Duplicate order or payment IDs inflate totals.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Duplicate order or payment IDs inflate totals"
+    ],
+    "documents": [
+      "duplicates"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Compare business IDs in ordinal order, then check the previous watermark"
+    ],
+    "steps": [
+      "Compare business IDs in ordinal order, then check the previous watermark",
+      "Keep the first occurrence and quarantine later ones. Ask the producer to correct reused IDs"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-1-4",
+    "description": "nightly warehouse refresh · Duplicate order or payment IDs inflate totals.",
+    "logs": [
+      "Duplicate records reported after a deployment"
+    ],
+    "validation": [
+      "Duplicate order or payment IDs inflate totals"
+    ],
+    "documents": [
+      "duplicates"
+    ],
+    "cause": "A batch was replayed or incremental windows overlap",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Compare business IDs in ordinal order, then check the previous watermark"
+    ],
+    "steps": [
+      "Compare business IDs in ordinal order, then check the previous watermark",
+      "Keep the first occurrence and quarantine later ones. Ask the producer to correct reused IDs"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-2-1",
+    "description": "order import · OperationalError prevents worker checkout.",
+    "logs": [
+      "Database connection timeout"
+    ],
+    "validation": [
+      "OperationalError prevents worker checkout"
+    ],
+    "documents": [
+      "database"
+    ],
+    "cause": "The listener is down or the pool is saturated",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Compare checkout time with connection capacity and test from the worker network"
+    ],
+    "steps": [
+      "Compare checkout time with connection capacity and test from the worker network",
+      "Restore the configured endpoint and test a read before resuming the batch"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-2-2",
+    "description": "payment settlement · OperationalError prevents worker checkout.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "database"
+    ],
+    "cause": "The listener is down or the pool is saturated",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Compare checkout time with connection capacity and test from the worker network"
+    ],
+    "steps": [
+      "Compare checkout time with connection capacity and test from the worker network",
+      "Restore the configured endpoint and test a read before resuming the batch"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-2-3",
+    "description": "quarterly backfill · OperationalError prevents worker checkout.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "OperationalError prevents worker checkout"
+    ],
+    "documents": [
+      "database"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Compare checkout time with connection capacity and test from the worker network"
+    ],
+    "steps": [
+      "Compare checkout time with connection capacity and test from the worker network",
+      "Restore the configured endpoint and test a read before resuming the batch"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-2-4",
+    "description": "nightly warehouse refresh · OperationalError prevents worker checkout.",
+    "logs": [
+      "Database connection timeout reported after a deployment"
+    ],
+    "validation": [
+      "OperationalError prevents worker checkout"
+    ],
+    "documents": [
+      "database"
+    ],
+    "cause": "The listener is down or the pool is saturated",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Compare checkout time with connection capacity and test from the worker network"
+    ],
+    "steps": [
+      "Compare checkout time with connection capacity and test from the worker network",
+      "Restore the configured endpoint and test a read before resuming the batch"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-3-1",
+    "description": "order import · Missing customer_id or invalid email leaves a purchase unmatched.",
+    "logs": [
+      "Missing customer information"
+    ],
+    "validation": [
+      "Missing customer_id or invalid email leaves a purchase unmatched"
+    ],
+    "documents": [
+      "missing"
+    ],
+    "cause": "An export was incomplete or a field was renamed",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Compare blank counts to the header contract and inspect the earliest rejected ordinal"
+    ],
+    "steps": [
+      "Compare blank counts to the header contract and inspect the earliest rejected ordinal",
+      "Obtain corrected customer keys from the owner before replaying child records"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-3-2",
+    "description": "payment settlement · Missing customer_id or invalid email leaves a purchase unmatched.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "missing"
+    ],
+    "cause": "An export was incomplete or a field was renamed",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Compare blank counts to the header contract and inspect the earliest rejected ordinal"
+    ],
+    "steps": [
+      "Compare blank counts to the header contract and inspect the earliest rejected ordinal",
+      "Obtain corrected customer keys from the owner before replaying child records"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-3-3",
+    "description": "quarterly backfill · Missing customer_id or invalid email leaves a purchase unmatched.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Missing customer_id or invalid email leaves a purchase unmatched"
+    ],
+    "documents": [
+      "missing"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Compare blank counts to the header contract and inspect the earliest rejected ordinal"
+    ],
+    "steps": [
+      "Compare blank counts to the header contract and inspect the earliest rejected ordinal",
+      "Obtain corrected customer keys from the owner before replaying child records"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-3-4",
+    "description": "nightly warehouse refresh · Missing customer_id or invalid email leaves a purchase unmatched.",
+    "logs": [
+      "Missing customer information reported after a deployment"
+    ],
+    "validation": [
+      "Missing customer_id or invalid email leaves a purchase unmatched"
+    ],
+    "documents": [
+      "missing"
+    ],
+    "cause": "An export was incomplete or a field was renamed",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Compare blank counts to the header contract and inspect the earliest rejected ordinal"
+    ],
+    "steps": [
+      "Compare blank counts to the header contract and inspect the earliest rejected ordinal",
+      "Obtain corrected customer keys from the owner before replaying child records"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-4-1",
+    "description": "order import · Added or removed columns change the delivery contract.",
+    "logs": [
+      "Schema drift"
+    ],
+    "validation": [
+      "Added or removed columns change the delivery contract"
+    ],
+    "documents": [
+      "schema"
+    ],
+    "cause": "A producer release changed a query projection",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Compare the latest two schema snapshots and verify possible renames with the owner"
+    ],
+    "steps": [
+      "Compare the latest two schema snapshots and verify possible renames with the owner",
+      "Restore the contracted header or approve a versioned mapping"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-4-2",
+    "description": "payment settlement · Added or removed columns change the delivery contract.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "schema"
+    ],
+    "cause": "A producer release changed a query projection",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Compare the latest two schema snapshots and verify possible renames with the owner"
+    ],
+    "steps": [
+      "Compare the latest two schema snapshots and verify possible renames with the owner",
+      "Restore the contracted header or approve a versioned mapping"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-4-3",
+    "description": "quarterly backfill · Added or removed columns change the delivery contract.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Added or removed columns change the delivery contract"
+    ],
+    "documents": [
+      "schema"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Compare the latest two schema snapshots and verify possible renames with the owner"
+    ],
+    "steps": [
+      "Compare the latest two schema snapshots and verify possible renames with the owner",
+      "Restore the contracted header or approve a versioned mapping"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-4-4",
+    "description": "nightly warehouse refresh · Added or removed columns change the delivery contract.",
+    "logs": [
+      "Schema drift reported after a deployment"
+    ],
+    "validation": [
+      "Added or removed columns change the delivery contract"
+    ],
+    "documents": [
+      "schema"
+    ],
+    "cause": "A producer release changed a query projection",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Compare the latest two schema snapshots and verify possible renames with the owner"
+    ],
+    "steps": [
+      "Compare the latest two schema snapshots and verify possible renames with the owner",
+      "Restore the contracted header or approve a versioned mapping"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-5-1",
+    "description": "order import · Invalid timestamp, negative price or incorrect total breaks validation.",
+    "logs": [
+      "Data type mismatch"
+    ],
+    "validation": [
+      "Invalid timestamp, negative price or incorrect total breaks validation"
+    ],
+    "documents": [
+      "type"
+    ],
+    "cause": "Currency formatting or timezone conventions changed",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Recompute price times quantity and inspect precision and timestamp patterns"
+    ],
+    "steps": [
+      "Recompute price times quantity and inspect precision and timestamp patterns",
+      "Correct the source format and revalidate the affected rows"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-5-2",
+    "description": "payment settlement · Invalid timestamp, negative price or incorrect total breaks validation.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "type"
+    ],
+    "cause": "Currency formatting or timezone conventions changed",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Recompute price times quantity and inspect precision and timestamp patterns"
+    ],
+    "steps": [
+      "Recompute price times quantity and inspect precision and timestamp patterns",
+      "Correct the source format and revalidate the affected rows"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-5-3",
+    "description": "quarterly backfill · Invalid timestamp, negative price or incorrect total breaks validation.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Invalid timestamp, negative price or incorrect total breaks validation"
+    ],
+    "documents": [
+      "type"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Recompute price times quantity and inspect precision and timestamp patterns"
+    ],
+    "steps": [
+      "Recompute price times quantity and inspect precision and timestamp patterns",
+      "Correct the source format and revalidate the affected rows"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-5-4",
+    "description": "nightly warehouse refresh · Invalid timestamp, negative price or incorrect total breaks validation.",
+    "logs": [
+      "Data type mismatch reported after a deployment"
+    ],
+    "validation": [
+      "Invalid timestamp, negative price or incorrect total breaks validation"
+    ],
+    "documents": [
+      "type"
+    ],
+    "cause": "Currency formatting or timezone conventions changed",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Recompute price times quantity and inspect precision and timestamp patterns"
+    ],
+    "steps": [
+      "Recompute price times quantity and inspect precision and timestamp patterns",
+      "Correct the source format and revalidate the affected rows"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-6-1",
+    "description": "order import · Long running jobs exceed their scheduled window.",
+    "logs": [
+      "Pipeline execution timeout"
+    ],
+    "validation": [
+      "Long running jobs exceed their scheduled window"
+    ],
+    "documents": [
+      "timeout"
+    ],
+    "cause": "Lock contention or oversized batches slow the load",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Compare step timings and isolate extraction from insertion time"
+    ],
+    "steps": [
+      "Compare step timings and isolate extraction from insertion time",
+      "Resolve the bottleneck and resume the checkpoint after checking ownership"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-6-2",
+    "description": "payment settlement · Long running jobs exceed their scheduled window.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "timeout"
+    ],
+    "cause": "Lock contention or oversized batches slow the load",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Compare step timings and isolate extraction from insertion time"
+    ],
+    "steps": [
+      "Compare step timings and isolate extraction from insertion time",
+      "Resolve the bottleneck and resume the checkpoint after checking ownership"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-6-3",
+    "description": "quarterly backfill · Long running jobs exceed their scheduled window.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Long running jobs exceed their scheduled window"
+    ],
+    "documents": [
+      "timeout"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Compare step timings and isolate extraction from insertion time"
+    ],
+    "steps": [
+      "Compare step timings and isolate extraction from insertion time",
+      "Resolve the bottleneck and resume the checkpoint after checking ownership"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-6-4",
+    "description": "nightly warehouse refresh · Long running jobs exceed their scheduled window.",
+    "logs": [
+      "Pipeline execution timeout reported after a deployment"
+    ],
+    "validation": [
+      "Long running jobs exceed their scheduled window"
+    ],
+    "documents": [
+      "timeout"
+    ],
+    "cause": "Lock contention or oversized batches slow the load",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Compare step timings and isolate extraction from insertion time"
+    ],
+    "steps": [
+      "Compare step timings and isolate extraction from insertion time",
+      "Resolve the bottleneck and resume the checkpoint after checking ownership"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-7-1",
+    "description": "order import · High worker RSS precedes unexpected process exits.",
+    "logs": [
+      "High memory utilization"
+    ],
+    "validation": [
+      "High worker RSS precedes unexpected process exits"
+    ],
+    "documents": [
+      "memory"
+    ],
+    "cause": "Large records or excessive concurrency consume memory",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Compare RSS and container limits with current chunk size"
+    ],
+    "steps": [
+      "Compare RSS and container limits with current chunk size",
+      "Reduce parallelism and batch size then resume the last committed offset"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-7-2",
+    "description": "payment settlement · High worker RSS precedes unexpected process exits.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "memory"
+    ],
+    "cause": "Large records or excessive concurrency consume memory",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Compare RSS and container limits with current chunk size"
+    ],
+    "steps": [
+      "Compare RSS and container limits with current chunk size",
+      "Reduce parallelism and batch size then resume the last committed offset"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-7-3",
+    "description": "quarterly backfill · High worker RSS precedes unexpected process exits.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "High worker RSS precedes unexpected process exits"
+    ],
+    "documents": [
+      "memory"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Compare RSS and container limits with current chunk size"
+    ],
+    "steps": [
+      "Compare RSS and container limits with current chunk size",
+      "Reduce parallelism and batch size then resume the last committed offset"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-7-4",
+    "description": "nightly warehouse refresh · High worker RSS precedes unexpected process exits.",
+    "logs": [
+      "High memory utilization reported after a deployment"
+    ],
+    "validation": [
+      "High worker RSS precedes unexpected process exits"
+    ],
+    "documents": [
+      "memory"
+    ],
+    "cause": "Large records or excessive concurrency consume memory",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Compare RSS and container limits with current chunk size"
+    ],
+    "steps": [
+      "Compare RSS and container limits with current chunk size",
+      "Reduce parallelism and batch size then resume the last committed offset"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-8-1",
+    "description": "order import · File writes fail as storage fills.",
+    "logs": [
+      "Disk space exhaustion"
+    ],
+    "validation": [
+      "File writes fail as storage fills"
+    ],
+    "documents": [
+      "disk"
+    ],
+    "cause": "Staging retention or growing logs exhaust bytes or inodes",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Inspect volume capacity and largest tables before requesting additional space"
+    ],
+    "steps": [
+      "Inspect volume capacity and largest tables before requesting additional space",
+      "Request capacity or an approved archive and verify a test write"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-8-2",
+    "description": "payment settlement · File writes fail as storage fills.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "disk"
+    ],
+    "cause": "Staging retention or growing logs exhaust bytes or inodes",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Inspect volume capacity and largest tables before requesting additional space"
+    ],
+    "steps": [
+      "Inspect volume capacity and largest tables before requesting additional space",
+      "Request capacity or an approved archive and verify a test write"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-8-3",
+    "description": "quarterly backfill · File writes fail as storage fills.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "File writes fail as storage fills"
+    ],
+    "documents": [
+      "disk"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Inspect volume capacity and largest tables before requesting additional space"
+    ],
+    "steps": [
+      "Inspect volume capacity and largest tables before requesting additional space",
+      "Request capacity or an approved archive and verify a test write"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-8-4",
+    "description": "nightly warehouse refresh · File writes fail as storage fills.",
+    "logs": [
+      "Disk space exhaustion reported after a deployment"
+    ],
+    "validation": [
+      "File writes fail as storage fills"
+    ],
+    "documents": [
+      "disk"
+    ],
+    "cause": "Staging retention or growing logs exhaust bytes or inodes",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Inspect volume capacity and largest tables before requesting additional space"
+    ],
+    "steps": [
+      "Inspect volume capacity and largest tables before requesting additional space",
+      "Request capacity or an approved archive and verify a test write"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-9-1",
+    "description": "order import · Malformed CSV width or decode failure stops extraction.",
+    "logs": [
+      "Invalid CSV structure"
+    ],
+    "validation": [
+      "Malformed CSV width or decode failure stops extraction"
+    ],
+    "documents": [
+      "csv"
+    ],
+    "cause": "Broken quoting, another delimiter or truncation corrupted the export",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Compare file size to the delivery receipt and verify the header"
+    ],
+    "steps": [
+      "Compare file size to the delivery receipt and verify the header",
+      "Re-export a rectangular comma-delimited UTF-8 file with unique headers"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-9-2",
+    "description": "payment settlement · Malformed CSV width or decode failure stops extraction.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "csv"
+    ],
+    "cause": "Broken quoting, another delimiter or truncation corrupted the export",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Compare file size to the delivery receipt and verify the header"
+    ],
+    "steps": [
+      "Compare file size to the delivery receipt and verify the header",
+      "Re-export a rectangular comma-delimited UTF-8 file with unique headers"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-9-3",
+    "description": "quarterly backfill · Malformed CSV width or decode failure stops extraction.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Malformed CSV width or decode failure stops extraction"
+    ],
+    "documents": [
+      "csv"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Compare file size to the delivery receipt and verify the header"
+    ],
+    "steps": [
+      "Compare file size to the delivery receipt and verify the header",
+      "Re-export a rectangular comma-delimited UTF-8 file with unique headers"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-9-4",
+    "description": "nightly warehouse refresh · Malformed CSV width or decode failure stops extraction.",
+    "logs": [
+      "Invalid CSV structure reported after a deployment"
+    ],
+    "validation": [
+      "Malformed CSV width or decode failure stops extraction"
+    ],
+    "documents": [
+      "csv"
+    ],
+    "cause": "Broken quoting, another delimiter or truncation corrupted the export",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Compare file size to the delivery receipt and verify the header"
+    ],
+    "steps": [
+      "Compare file size to the delivery receipt and verify the header",
+      "Re-export a rectangular comma-delimited UTF-8 file with unique headers"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-10-1",
+    "description": "order import · Unknown product_id or customer_id causes a missing parent.",
+    "logs": [
+      "Foreign key violations"
+    ],
+    "validation": [
+      "Unknown product_id or customer_id causes a missing parent"
+    ],
+    "documents": [
+      "foreign"
+    ],
+    "cause": "Dimension loads arrived late or identifiers changed",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Check parent completion and compare orphan keys within one tenant"
+    ],
+    "steps": [
+      "Check parent completion and compare orphan keys within one tenant",
+      "Load verified dimensions before rerunning child validation and reconciling counts"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-10-2",
+    "description": "payment settlement · Unknown product_id or customer_id causes a missing parent.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "foreign"
+    ],
+    "cause": "Dimension loads arrived late or identifiers changed",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Check parent completion and compare orphan keys within one tenant"
+    ],
+    "steps": [
+      "Check parent completion and compare orphan keys within one tenant",
+      "Load verified dimensions before rerunning child validation and reconciling counts"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-10-3",
+    "description": "quarterly backfill · Unknown product_id or customer_id causes a missing parent.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Unknown product_id or customer_id causes a missing parent"
+    ],
+    "documents": [
+      "foreign"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Check parent completion and compare orphan keys within one tenant"
+    ],
+    "steps": [
+      "Check parent completion and compare orphan keys within one tenant",
+      "Load verified dimensions before rerunning child validation and reconciling counts"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-10-4",
+    "description": "nightly warehouse refresh · Unknown product_id or customer_id causes a missing parent.",
+    "logs": [
+      "Foreign key violations reported after a deployment"
+    ],
+    "validation": [
+      "Unknown product_id or customer_id causes a missing parent"
+    ],
+    "documents": [
+      "foreign"
+    ],
+    "cause": "Dimension loads arrived late or identifiers changed",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Check parent completion and compare orphan keys within one tenant"
+    ],
+    "steps": [
+      "Check parent completion and compare orphan keys within one tenant",
+      "Load verified dimensions before rerunning child validation and reconciling counts"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-11-1",
+    "description": "order import · Read latency grows while workers are idle.",
+    "logs": [
+      "Slow database queries"
+    ],
+    "validation": [
+      "Read latency grows while workers are idle"
+    ],
+    "documents": [
+      "slow"
+    ],
+    "cause": "Missing indexes, outdated estimates or locks delay reads",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Review EXPLAIN and compare estimated scan size with table cardinality"
+    ],
+    "steps": [
+      "Review EXPLAIN and compare estimated scan size with table cardinality",
+      "Test a selective composite index in staging against the same query"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-11-2",
+    "description": "payment settlement · Read latency grows while workers are idle.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "slow"
+    ],
+    "cause": "Missing indexes, outdated estimates or locks delay reads",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Review EXPLAIN and compare estimated scan size with table cardinality"
+    ],
+    "steps": [
+      "Review EXPLAIN and compare estimated scan size with table cardinality",
+      "Test a selective composite index in staging against the same query"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-11-3",
+    "description": "quarterly backfill · Read latency grows while workers are idle.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Read latency grows while workers are idle"
+    ],
+    "documents": [
+      "slow"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Review EXPLAIN and compare estimated scan size with table cardinality"
+    ],
+    "steps": [
+      "Review EXPLAIN and compare estimated scan size with table cardinality",
+      "Test a selective composite index in staging against the same query"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-11-4",
+    "description": "nightly warehouse refresh · Read latency grows while workers are idle.",
+    "logs": [
+      "Slow database queries reported after a deployment"
+    ],
+    "validation": [
+      "Read latency grows while workers are idle"
+    ],
+    "documents": [
+      "slow"
+    ],
+    "cause": "Missing indexes, outdated estimates or locks delay reads",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Review EXPLAIN and compare estimated scan size with table cardinality"
+    ],
+    "steps": [
+      "Review EXPLAIN and compare estimated scan size with table cardinality",
+      "Test a selective composite index in staging against the same query"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-12-1",
+    "description": "order import · Minimum row count fails or transaction volume falls below baseline.",
+    "logs": [
+      "Unexpected record volume drops"
+    ],
+    "validation": [
+      "Minimum row count fails or transaction volume falls below baseline"
+    ],
+    "documents": [
+      "volume"
+    ],
+    "cause": "A partition is missing or the watermark skipped data",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Compare counts with prior runs and verify the source time window"
+    ],
+    "steps": [
+      "Compare counts with prior runs and verify the source time window",
+      "Recover missing partitions and reconcile the producer count before advancing the cursor"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-12-2",
+    "description": "payment settlement · Minimum row count fails or transaction volume falls below baseline.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "volume"
+    ],
+    "cause": "A partition is missing or the watermark skipped data",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Compare counts with prior runs and verify the source time window"
+    ],
+    "steps": [
+      "Compare counts with prior runs and verify the source time window",
+      "Recover missing partitions and reconcile the producer count before advancing the cursor"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-12-3",
+    "description": "quarterly backfill · Minimum row count fails or transaction volume falls below baseline.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Minimum row count fails or transaction volume falls below baseline"
+    ],
+    "documents": [
+      "volume"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Compare counts with prior runs and verify the source time window"
+    ],
+    "steps": [
+      "Compare counts with prior runs and verify the source time window",
+      "Recover missing partitions and reconcile the producer count before advancing the cursor"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-12-4",
+    "description": "nightly warehouse refresh · Minimum row count fails or transaction volume falls below baseline.",
+    "logs": [
+      "Unexpected record volume drops reported after a deployment"
+    ],
+    "validation": [
+      "Minimum row count fails or transaction volume falls below baseline"
+    ],
+    "documents": [
+      "volume"
+    ],
+    "cause": "A partition is missing or the watermark skipped data",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Compare counts with prior runs and verify the source time window"
+    ],
+    "steps": [
+      "Compare counts with prior runs and verify the source time window",
+      "Recover missing partitions and reconcile the producer count before advancing the cursor"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-13-1",
+    "description": "order import · Stale timestamps breach freshness thresholds.",
+    "logs": [
+      "Late data arrival"
+    ],
+    "validation": [
+      "Stale timestamps breach freshness thresholds"
+    ],
+    "documents": [
+      "late"
+    ],
+    "cause": "A delayed upstream job or timezone skew shifts arrival",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Compare latest event time and ingestion time in UTC"
+    ],
+    "steps": [
+      "Compare latest event time and ingestion time in UTC",
+      "Request the late partition and rerun downstream checks after arrival"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-13-2",
+    "description": "payment settlement · Stale timestamps breach freshness thresholds.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "late"
+    ],
+    "cause": "A delayed upstream job or timezone skew shifts arrival",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Compare latest event time and ingestion time in UTC"
+    ],
+    "steps": [
+      "Compare latest event time and ingestion time in UTC",
+      "Request the late partition and rerun downstream checks after arrival"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-13-3",
+    "description": "quarterly backfill · Stale timestamps breach freshness thresholds.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Stale timestamps breach freshness thresholds"
+    ],
+    "documents": [
+      "late"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Compare latest event time and ingestion time in UTC"
+    ],
+    "steps": [
+      "Compare latest event time and ingestion time in UTC",
+      "Request the late partition and rerun downstream checks after arrival"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-13-4",
+    "description": "nightly warehouse refresh · Stale timestamps breach freshness thresholds.",
+    "logs": [
+      "Late data arrival reported after a deployment"
+    ],
+    "validation": [
+      "Stale timestamps breach freshness thresholds"
+    ],
+    "documents": [
+      "late"
+    ],
+    "cause": "A delayed upstream job or timezone skew shifts arrival",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Compare latest event time and ingestion time in UTC"
+    ],
+    "steps": [
+      "Compare latest event time and ingestion time in UTC",
+      "Request the late partition and rerun downstream checks after arrival"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-14-1",
+    "description": "order import · An expired lease accompanies a partial batch.",
+    "logs": [
+      "Interrupted batch processing"
+    ],
+    "validation": [
+      "An expired lease accompanies a partial batch"
+    ],
+    "documents": [
+      "interrupted"
+    ],
+    "cause": "A worker exited during a deployment or resource outage",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Check for a live owner and compare staged rows with committed offsets"
+    ],
+    "steps": [
+      "Check for a live owner and compare staged rows with committed offsets",
+      "Allow the lease to expire and resume the original immutable input"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-14-2",
+    "description": "payment settlement · An expired lease accompanies a partial batch.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "interrupted"
+    ],
+    "cause": "A worker exited during a deployment or resource outage",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Check for a live owner and compare staged rows with committed offsets"
+    ],
+    "steps": [
+      "Check for a live owner and compare staged rows with committed offsets",
+      "Allow the lease to expire and resume the original immutable input"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-14-3",
+    "description": "quarterly backfill · An expired lease accompanies a partial batch.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "An expired lease accompanies a partial batch"
+    ],
+    "documents": [
+      "interrupted"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Check for a live owner and compare staged rows with committed offsets"
+    ],
+    "steps": [
+      "Check for a live owner and compare staged rows with committed offsets",
+      "Allow the lease to expire and resume the original immutable input"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-14-4",
+    "description": "nightly warehouse refresh · An expired lease accompanies a partial batch.",
+    "logs": [
+      "Interrupted batch processing reported after a deployment"
+    ],
+    "validation": [
+      "An expired lease accompanies a partial batch"
+    ],
+    "documents": [
+      "interrupted"
+    ],
+    "cause": "A worker exited during a deployment or resource outage",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Check for a live owner and compare staged rows with committed offsets"
+    ],
+    "steps": [
+      "Check for a live owner and compare staged rows with committed offsets",
+      "Allow the lease to expire and resume the original immutable input"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-15-1",
+    "description": "order import · Unavailable services delay jobs and alerts.",
+    "logs": [
+      "External dependency failures"
+    ],
+    "validation": [
+      "Unavailable services delay jobs and alerts"
+    ],
+    "documents": [
+      "dependency"
+    ],
+    "cause": "A broker outage, provider quota or bad endpoint is blocking requests",
+    "alternatives": [
+      "Inspect the upstream order import contract",
+      "Probe dependencies from their callers and compare pending events with live consumers"
+    ],
+    "steps": [
+      "Probe dependencies from their callers and compare pending events with live consumers",
+      "Restore service access and let bounded retries drain queued events. Verify single delivery"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-15-2",
+    "description": "payment settlement · Unavailable services delay jobs and alerts.",
+    "logs": [
+      "Unable to complete payment settlement"
+    ],
+    "validation": [
+      "Checks incomplete"
+    ],
+    "documents": [
+      "dependency"
+    ],
+    "cause": "A broker outage, provider quota or bad endpoint is blocking requests",
+    "alternatives": [
+      "Inspect the upstream payment settlement contract",
+      "Probe dependencies from their callers and compare pending events with live consumers"
+    ],
+    "steps": [
+      "Probe dependencies from their callers and compare pending events with live consumers",
+      "Restore service access and let bounded retries drain queued events. Verify single delivery"
+    ],
+    "missing": "Confirm scope across batches"
+  },
+  {
+    "id": "case-15-3",
+    "description": "quarterly backfill · Unavailable services delay jobs and alerts.",
+    "logs": [
+      "Retry pending for quarterly backfill"
+    ],
+    "validation": [
+      "Unavailable services delay jobs and alerts"
+    ],
+    "documents": [
+      "dependency"
+    ],
+    "cause": null,
+    "alternatives": [
+      "Inspect the upstream quarterly backfill contract",
+      "Probe dependencies from their callers and compare pending events with live consumers"
+    ],
+    "steps": [
+      "Probe dependencies from their callers and compare pending events with live consumers",
+      "Restore service access and let bounded retries drain queued events. Verify single delivery"
+    ],
+    "missing": "Need a completed run and upstream logs"
+  },
+  {
+    "id": "case-15-4",
+    "description": "nightly warehouse refresh · Unavailable services delay jobs and alerts.",
+    "logs": [
+      "External dependency failures reported after a deployment"
+    ],
+    "validation": [
+      "Unavailable services delay jobs and alerts"
+    ],
+    "documents": [
+      "dependency"
+    ],
+    "cause": "A broker outage, provider quota or bad endpoint is blocking requests",
+    "alternatives": [
+      "Inspect the upstream nightly warehouse refresh contract",
+      "Probe dependencies from their callers and compare pending events with live consumers"
+    ],
+    "steps": [
+      "Probe dependencies from their callers and compare pending events with live consumers",
+      "Restore service access and let bounded retries drain queued events. Verify single delivery"
+    ],
+    "missing": "Confirm scope across batches"
+  }
+]

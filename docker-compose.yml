@@ -1,0 +1,134 @@
+name: datasentinel
+x-data: &data
+  DATA_DATABASE_URL: mysql+pymysql://sentinel_data:${DATA_PASSWORD}@mysql/sentinel_data
+  SERVICE_KEY: ${SERVICE_KEY}
+  REDIS_URL: redis://redis:6379/0
+  EXECUTOR: celery
+  UPLOAD_DIR: /srv/uploads
+  SOURCE_HOSTS: ${SOURCE_HOSTS:-}
+  MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-128}
+  BATCH_SIZE: ${BATCH_SIZE:-1000}
+  CHROMA_HOST: chroma
+  VECTOR_SEARCH: ${VECTOR_SEARCH:-0}
+x-ready: &ready
+  condition: service_healthy
+services:
+  mysql:
+    image: mysql:8.4.8
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      APP_PASSWORD: ${APP_PASSWORD}
+      DATA_PASSWORD: ${DATA_PASSWORD}
+    volumes:
+      - mysql:/var/lib/mysql
+      - ./docker/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$DATA_PASSWORD" mysql -h127.0.0.1 -usentinel_data sentinel_data -e "SELECT 1"']
+      interval: 5s
+      retries: 45
+  redis:
+    image: redis:7.4.7-alpine
+    command: redis-server --appendonly yes
+    volumes: [redis:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+  data:
+    build: {context: ., dockerfile: python-backend/Dockerfile}
+    env_file:
+      - {path: ./docker/sources.env, required: false}
+    environment: *data
+    depends_on: {mysql: *ready, redis: *ready}
+    volumes: [uploads:/srv/uploads]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 20
+  worker:
+    build:
+      context: .
+      dockerfile: python-backend/Dockerfile.worker
+      args: {VECTOR_SEARCH: "${VECTOR_SEARCH:-0}"}
+    env_file:
+      - {path: ./docker/sources.env, required: false}
+    environment:
+      <<: *data
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+    depends_on: {data: *ready}
+    volumes: [uploads:/srv/uploads, embeddings:/root/.cache]
+    restart: unless-stopped
+  gateway:
+    build: ./node-backend
+    environment:
+      APP_DATABASE_URL: mysql://sentinel_app:${APP_PASSWORD}@mysql/sentinel_app
+      ORIGIN: ${ORIGIN}
+      JWT_SECRET: ${JWT_SECRET}
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      SERVICE_KEY: ${SERVICE_KEY}
+      INTERNAL_URL: http://data:8000
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-128}
+      ALERT_WEBHOOK: ${ALERT_WEBHOOK:-}
+    volumes: [./evaluation/reports:/srv/evaluation/reports:ro]
+    depends_on: {data: *ready}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      retries: 20
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:5173:80"]
+    depends_on: {gateway: *ready}
+  mailpit:
+    image: axllent/mailpit:v1.28.4
+    ports: ["127.0.0.1:8025:8025"]
+  chroma:
+    profiles: [ai,full]
+    image: chromadb/chroma:1.5.1
+    volumes: [chroma:/data]
+  prometheus:
+    profiles: [monitoring,full]
+    image: prom/prometheus:v3.5.0
+    volumes: [./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro, prometheus:/prometheus]
+    ports: ["127.0.0.1:9090:9090"]
+  exporter:
+    profiles: [monitoring,full]
+    image: prom/node-exporter:v1.9.1
+  grafana:
+    profiles: [monitoring,full]
+    image: grafana/grafana:12.3.2
+    environment: {GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD}"}
+    volumes: [./monitoring/grafana:/etc/grafana/provisioning:ro, grafana:/var/lib/grafana]
+    ports: ["127.0.0.1:3001:3000"]
+  airflow-db:
+    profiles: [orchestration,full]
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: airflow, POSTGRES_PASSWORD: "${AIRFLOW_PASSWORD}", POSTGRES_DB: airflow}
+    volumes: [airflow:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -U, airflow]
+      interval: 5s
+  airflow:
+    profiles: [orchestration,full]
+    image: apache/airflow:2.11.0
+    depends_on: {airflow-db: *ready, data: *ready}
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_PASSWORD}@airflow-db/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      SERVICE_KEY: ${SERVICE_KEY}
+      SCHEDULE_ORG: ${SCHEDULE_ORG:-}
+      SCHEDULE_PIPELINE: ${SCHEDULE_PIPELINE:-}
+    volumes: [./airflow/dags:/opt/airflow/dags:ro]
+    command: standalone
+    ports: ["127.0.0.1:8080:8080"]
+volumes:
+  mysql:
+  redis:
+  uploads:
+  embeddings:
+  chroma:
+  prometheus:
+  grafana:
+  airflow:

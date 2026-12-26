@@ -1,0 +1,36 @@
+{
+  "collected": "2026-12-26T17:05:39.332056+00:00",
+  "python_app_statements_pct": 88.23529411764706,
+  "jest_imported_gateway": {
+    "lines": {
+      "total": 342,
+      "covered": 305,
+      "skipped": 0,
+      "pct": 89.18
+    },
+    "statements": {
+      "total": 379,
+      "covered": 323,
+      "skipped": 0,
+      "pct": 85.22
+    },
+    "functions": {
+      "total": 72,
+      "covered": 66,
+      "skipped": 0,
+      "pct": 91.66
+    },
+    "branches": {
+      "total": 185,
+      "covered": 104,
+      "skipped": 0,
+      "pct": 56.21
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

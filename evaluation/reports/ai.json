@@ -1,0 +1,794 @@
+{
+  "cases": 60,
+  "method": "BM25",
+  "review": "Automated retrieval only. Template-derived labels, no independent review.",
+  "metrics": {
+    "Hit@3": 1,
+    "Precision@3": 0.3333333333333333,
+    "Recall@3": 1.0,
+    "MRR": 1.0,
+    "mean_seconds": 0.009494578333275664
+  },
+  "trials": [
+    {
+      "case": "case-1-1",
+      "retrieved": [
+        "duplicates",
+        "schema",
+        "disk"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.01598800000283518
+    },
+    {
+      "case": "case-1-2",
+      "retrieved": [
+        "duplicates",
+        "missing",
+        "late"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.0073064999996859115
+    },
+    {
+      "case": "case-1-3",
+      "retrieved": [
+        "duplicates",
+        "memory",
+        "interrupted"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.009049100000993349
+    },
+    {
+      "case": "case-1-4",
+      "retrieved": [
+        "duplicates",
+        "interrupted",
+        "slow"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.03398369999922579
+    },
+    {
+      "case": "case-2-1",
+      "retrieved": [
+        "database",
+        "memory",
+        "interrupted"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.02259580000099959
+    },
+    {
+      "case": "case-2-2",
+      "retrieved": [
+        "database",
+        "duplicates",
+        "late"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.007961200000863755
+    },
+    {
+      "case": "case-2-3",
+      "retrieved": [
+        "database",
+        "memory",
+        "interrupted"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.010388199996668845
+    },
+    {
+      "case": "case-2-4",
+      "retrieved": [
+        "database",
+        "interrupted",
+        "memory"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.019433700002991827
+    },
+    {
+      "case": "case-3-1",
+      "retrieved": [
+        "missing",
+        "foreign",
+        "csv"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.02782379999916884
+    },
+    {
+      "case": "case-3-2",
+      "retrieved": [
+        "missing",
+        "duplicates",
+        "foreign"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.021400999998149928
+    },
+    {
+      "case": "case-3-3",
+      "retrieved": [
+        "missing",
+        "foreign",
+        "csv"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.011916999999812106
+    },
+    {
+      "case": "case-3-4",
+      "retrieved": [
+        "missing",
+        "foreign",
+        "csv"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.010262799998599803
+    },
+    {
+      "case": "case-4-1",
+      "retrieved": [
+        "schema",
+        "csv",
+        "disk"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.008039000000280794
+    },
+    {
+      "case": "case-4-2",
+      "retrieved": [
+        "schema",
+        "duplicates",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.01399920000039856
+    },
+    {
+      "case": "case-4-3",
+      "retrieved": [
+        "schema",
+        "dependency",
+        "csv"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.011445100000855746
+    },
+    {
+      "case": "case-4-4",
+      "retrieved": [
+        "schema",
+        "csv",
+        "interrupted"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.00923020000118413
+    },
+    {
+      "case": "case-5-1",
+      "retrieved": [
+        "type",
+        "csv",
+        "volume"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.016351599999325117
+    },
+    {
+      "case": "case-5-2",
+      "retrieved": [
+        "type",
+        "duplicates",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.009435300002223812
+    },
+    {
+      "case": "case-5-3",
+      "retrieved": [
+        "type",
+        "csv",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.008701399998244597
+    },
+    {
+      "case": "case-5-4",
+      "retrieved": [
+        "type",
+        "csv",
+        "late"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.00889870000173687
+    },
+    {
+      "case": "case-6-1",
+      "retrieved": [
+        "timeout",
+        "dependency",
+        "database"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.008220100000471575
+    },
+    {
+      "case": "case-6-2",
+      "retrieved": [
+        "timeout",
+        "duplicates",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.004669199999625562
+    },
+    {
+      "case": "case-6-3",
+      "retrieved": [
+        "timeout",
+        "dependency",
+        "duplicates"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.004411900001286995
+    },
+    {
+      "case": "case-6-4",
+      "retrieved": [
+        "timeout",
+        "dependency",
+        "interrupted"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.006343200002447702
+    },
+    {
+      "case": "case-7-1",
+      "retrieved": [
+        "memory",
+        "volume",
+        "database"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.00872460000027786
+    },
+    {
+      "case": "case-7-2",
+      "retrieved": [
+        "memory",
+        "duplicates",
+        "late"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.007075100002111867
+    },
+    {
+      "case": "case-7-3",
+      "retrieved": [
+        "memory",
+        "volume",
+        "database"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.006896699997014366
+    },
+    {
+      "case": "case-7-4",
+      "retrieved": [
+        "memory",
+        "interrupted",
+        "volume"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.0068045999978494365
+    },
+    {
+      "case": "case-8-1",
+      "retrieved": [
+        "disk",
+        "csv",
+        "type"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.006683100000373088
+    },
+    {
+      "case": "case-8-2",
+      "retrieved": [
+        "disk",
+        "duplicates",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.004388500001368811
+    },
+    {
+      "case": "case-8-3",
+      "retrieved": [
+        "disk",
+        "csv",
+        "type"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.004194699999061413
+    },
+    {
+      "case": "case-8-4",
+      "retrieved": [
+        "disk",
+        "csv",
+        "interrupted"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.007105500000761822
+    },
+    {
+      "case": "case-9-1",
+      "retrieved": [
+        "csv",
+        "schema",
+        "timeout"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.008069700001215097
+    },
+    {
+      "case": "case-9-2",
+      "retrieved": [
+        "csv",
+        "duplicates",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.006536599998071324
+    },
+    {
+      "case": "case-9-3",
+      "retrieved": [
+        "csv",
+        "duplicates",
+        "timeout"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.00995590000093216
+    },
+    {
+      "case": "case-9-4",
+      "retrieved": [
+        "csv",
+        "timeout",
+        "interrupted"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.0068852000003971625
+    },
+    {
+      "case": "case-10-1",
+      "retrieved": [
+        "foreign",
+        "missing",
+        "volume"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.011480799999844749
+    },
+    {
+      "case": "case-10-2",
+      "retrieved": [
+        "foreign",
+        "missing",
+        "duplicates"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.013339799999812385
+    },
+    {
+      "case": "case-10-3",
+      "retrieved": [
+        "foreign",
+        "missing",
+        "volume"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.00682559999768273
+    },
+    {
+      "case": "case-10-4",
+      "retrieved": [
+        "foreign",
+        "missing",
+        "volume"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.010056600000098115
+    },
+    {
+      "case": "case-11-1",
+      "retrieved": [
+        "slow",
+        "disk",
+        "database"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.00586230000044452
+    },
+    {
+      "case": "case-11-2",
+      "retrieved": [
+        "slow",
+        "duplicates",
+        "late"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.010673000000679167
+    },
+    {
+      "case": "case-11-3",
+      "retrieved": [
+        "slow",
+        "dependency",
+        "duplicates"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.005419599998276681
+    },
+    {
+      "case": "case-11-4",
+      "retrieved": [
+        "slow",
+        "interrupted",
+        "database"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.010694999997213017
+    },
+    {
+      "case": "case-12-1",
+      "retrieved": [
+        "volume",
+        "disk",
+        "duplicates"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.009853899999143323
+    },
+    {
+      "case": "case-12-2",
+      "retrieved": [
+        "volume",
+        "duplicates",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.007041599998046877
+    },
+    {
+      "case": "case-12-3",
+      "retrieved": [
+        "volume",
+        "dependency",
+        "duplicates"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.006205199999385513
+    },
+    {
+      "case": "case-12-4",
+      "retrieved": [
+        "volume",
+        "disk",
+        "interrupted"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.0089715999965847
+    },
+    {
+      "case": "case-13-1",
+      "retrieved": [
+        "late",
+        "type",
+        "disk"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.004600799999025185
+    },
+    {
+      "case": "case-13-2",
+      "retrieved": [
+        "late",
+        "duplicates",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.008475500002532499
+    },
+    {
+      "case": "case-13-3",
+      "retrieved": [
+        "late",
+        "type",
+        "dependency"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.00513160000264179
+    },
+    {
+      "case": "case-13-4",
+      "retrieved": [
+        "late",
+        "type",
+        "interrupted"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.004897499999060528
+    },
+    {
+      "case": "case-14-1",
+      "retrieved": [
+        "interrupted",
+        "duplicates",
+        "memory"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.00998289999915869
+    },
+    {
+      "case": "case-14-2",
+      "retrieved": [
+        "interrupted",
+        "duplicates",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.005536399999982677
+    },
+    {
+      "case": "case-14-3",
+      "retrieved": [
+        "interrupted",
+        "memory",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.008846400000038557
+    },
+    {
+      "case": "case-14-4",
+      "retrieved": [
+        "interrupted",
+        "duplicates",
+        "missing"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.007287600001291139
+    },
+    {
+      "case": "case-15-1",
+      "retrieved": [
+        "dependency",
+        "slow",
+        "timeout"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.005574700000579469
+    },
+    {
+      "case": "case-15-2",
+      "retrieved": [
+        "dependency",
+        "duplicates",
+        "late"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.004066399997100234
+    },
+    {
+      "case": "case-15-3",
+      "retrieved": [
+        "dependency",
+        "slow",
+        "timeout"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.0038010999996913597
+    },
+    {
+      "case": "case-15-4",
+      "retrieved": [
+        "dependency",
+        "slow",
+        "timeout"
+      ],
+      "hit": 1,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "seconds": 0.0038729000007151626
+    }
+  ]
+}
